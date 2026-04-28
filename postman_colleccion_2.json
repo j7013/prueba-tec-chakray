@@ -1,0 +1,360 @@
+{
+	"info": {
+		"_postman_id": "a98402a7-66a9-4592-8069-4f3b7d197607",
+		"name": "Chakray API - Pruebas Exhaustivas y Casuísticas",
+		"description": "Colección intensiva con más de 16 peticiones que ponen a prueba todas las casuísticas Edge-Cases indicadas en el manual 'pbaEP.md' del proyecto (Swagger, Regex, Fallas Forzadas, Logins Errados).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. GET Casuísticas (Obtención y Filtros)",
+			"item": [
+				{
+					"name": "A-1 GET Plana (Happy Path)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "B-1 GET Ordenamiento por Nombre",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users?sortedBy=name",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"],
+							"query": [
+								{"key": "sortedBy", "value": "name"}
+							]
+						}
+					}
+				},
+				{
+					"name": "B-2 GET Ordenamiento por RFC",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users?sortedBy=tax_id",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"],
+							"query": [
+								{"key": "sortedBy", "value": "tax_id"}
+							]
+						}
+					}
+				},
+				{
+					"name": "C-1 GET Filtrar Email (Starts With)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users?filter=email+sw+user1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"],
+							"query": [
+								{"key": "filter", "value": "email+sw+user1"}
+							]
+						}
+					}
+				},
+				{
+					"name": "C-2 GET Filtrar RFC Exacto",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users?filter=tax_id+eq+AARR990101XX3",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"],
+							"query": [
+								{"key": "filter", "value": "tax_id+eq+AARR990101XX3"}
+							]
+						}
+					}
+				},
+
+				{
+					"name": "C-4 GET Filtrar Telefono (+1 Pais)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users?filter=phone+sw+%2B1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"],
+							"query": [
+								{"key": "filter", "value": "phone+sw+%2B1"}
+							]
+						}
+					}
+				},
+				{
+					"name": "D-1 GET Combo Supremo (Filtra y Ordena)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users?filter=phone+co+555&sortedBy=email",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"],
+							"query": [
+								{"key": "filter", "value": "phone+co+555"},
+								{"key": "sortedBy", "value": "email"}
+							]
+						}
+					}
+				},
+				{
+					"name": "D-2 GET Filtro Inexistente",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users?filter=phone+co+999",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"],
+							"query": [
+								{"key": "filter", "value": "phone+co+999"}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. POST Casuísticas (Creaciones y Cadeneros)",
+			"item": [
+				{
+					"name": "A-1 POST Creación Exitosa Libre",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"nuevo_ok@mail.com\",\n  \"name\": \"Usuario Correcto\",\n  \"phone\": \"0123456789\",\n  \"password\": \"secretaOK\",\n  \"tax_id\": \"HDFM880101XXX\",\n  \"addresses\": []\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "B-1 POST ERROR: Unicidad RFC Colisión",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"pirata@mail.com\",\n  \"name\": \"Chocador\",\n  \"phone\": \"0123456789\",\n  \"password\": \"p\",\n  \"tax_id\": \"AARR990101XXX\",\n  \"addresses\": []\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "C-1 POST ERROR: Regex Formato RFC Basura",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"a@mail.com\",\n  \"name\": \"Name\",\n  \"phone\": \"0123456789\",\n  \"password\": \"p\",\n  \"tax_id\": \"CARRO123\",\n  \"addresses\": []\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "C-2 POST ERROR: Regex Formato Teléfono Irreal",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"a@mail.com\",\n  \"name\": \"Name\",\n  \"phone\": \"Mis Numeritos\",\n  \"password\": \"p\",\n  \"tax_id\": \"VALI000101XXX\",\n  \"addresses\": []\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. PATCH Casuísticas (Muta-Registros)",
+			"item": [
+				{
+					"name": "A-1 PATCH Exitosa Parcial",
+					"request": {
+						"method": "PATCH",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Mutante Correcto\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/users/PEGAR-UUID-EXISTENTE-AQUI",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users", "PEGAR-UUID-EXISTENTE-AQUI"]
+						}
+					}
+				},
+				{
+					"name": "B-1 PATCH Fallo UUID Destino Inexistente",
+					"request": {
+						"method": "PATCH",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Mutador Fallido\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/users/00000000-0000-0000-0000-000000000000",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users", "00000000-0000-0000-0000-000000000000"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. DELETE Casuísticas (Supresiones)",
+			"item": [
+				{
+					"name": "A-1 DELETE Exitoso",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users/PEGAR-UUID-EXISTENTE-AQUI",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users", "PEGAR-UUID-EXISTENTE-AQUI"]
+						}
+					}
+				},
+				{
+					"name": "A-2 DELETE Fallo UUID Not Found",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/users/00000000-0000-0000-0000-000000000000",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["users", "00000000-0000-0000-0000-000000000000"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. LOGIN Casuísticas (Búnker Criptográfico)",
+			"item": [
+				{
+					"name": "A-1 LOGIN Acceso Concedido (User1)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"AARR990101XXX\",\n  \"password\": \"7c4a8d09ca3762af61e59520943dc26494f8941b\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["login"]
+						}
+					}
+				},
+				{
+					"name": "B-1 LOGIN ERROR: Intento Forzado Fake User",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"INEXISTENTEBA1\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["login"]
+						}
+					}
+				},
+				{
+					"name": "B-2 LOGIN ERROR: Password Falso Mutado",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"AARR990101XXX\",\n  \"password\": \"PulsacionErronea\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["login"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
